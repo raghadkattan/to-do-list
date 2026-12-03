@@ -81,12 +81,10 @@ let tasks =[
     
 ]
 
-function getTasksFromStorage(){
-    let retrievedTasks=JSON.parse(localStorage.getItem("tasks"))
-    if(retrievedTasks==null){
-        tasks=[]
-    }else{
-        tasks=retrievedTasks
+function getTasksFromStorage() {
+    let retrievedTasks = JSON.parse(localStorage.getItem("tasks"));
+    if (retrievedTasks !== null) {
+        tasks = retrievedTasks;
     }
 }
 getTasksFromStorage()
@@ -133,6 +131,7 @@ let content=
                          </span>
                         </button>
 
+                    </div> 
                     </div>
                     <!--//task action-->
               `
