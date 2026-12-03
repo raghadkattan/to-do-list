@@ -110,11 +110,11 @@ let content=
                     <!--//task info-->
                     <!--task action-->
                     <div id="action">
-                        <button class="circular" id="d">
-                    <span onclick="deleteTask(${index})" class="material-symbols-outlined">
-                     delete
-                    </span>
-                        </button>
+                   <button onclick="deleteTask(${index})" class="circular" id="d">
+    <span class="material-symbols-outlined">
+        delete
+    </span>
+</button>
                         ${task1.isDone ? `     <button onclick="completeTask(${index})" class="circular" id="c">
                   <span class="material-symbols-outlined">
                      radio_button_checked
@@ -140,19 +140,21 @@ index++
 }}
 fillTasksOnThePage()
 
-document.getElementById("btn_add").addEventListener("click",function(){
-   let now= new Date()
-   let date=now.getDate()+"/" +(now.getMonth()+1)+"/" +now.getFullYear() +" | " + now.getHours() + ":" + now.getMinutes()
-   let taskName= prompt("Add task")
-   let taskObj={
-    "title": taskName,
-    "date": date,
-    "isDone" :false
-   }
-   tasks.push(taskObj)
-  storageTasks()
-   fillTasksOnThePage()
-})
+document.getElementById("btn_add").addEventListener("click", function () {
+    let taskName = prompt("Add task");
+    if (taskName === null || taskName.trim() === "") return;
+
+    let now = new Date();
+    let date = now.getDate() + "/" + (now.getMonth() + 1) + "/" + now.getFullYear() + " | " + now.getHours() + ":" + now.getMinutes();
+    let taskObj = {
+        "title": taskName.trim(),
+        "date": date,
+        "isDone": false
+    };
+    tasks.push(taskObj);
+    storageTasks();
+    fillTasksOnThePage();
+});
 function deleteTask(index)
 {
     let task =tasks[index]
@@ -162,12 +164,14 @@ function deleteTask(index)
     storageTasks()
     fillTasksOnThePage()}
 }
-function editTask(index){
-     let task=tasks[index]
-    let newTaskTitle= prompt("Enter the new title",task.title)
-    task.title=newTaskTitle
-    storageTasks()
-     fillTasksOnThePage()
+function editTask(index) {
+    let task = tasks[index];
+    let newTaskTitle = prompt("Enter the new title", task.title);
+    if (newTaskTitle === null || newTaskTitle.trim() === "") return;
+
+    task.title = newTaskTitle.trim();
+    storageTasks();
+    fillTasksOnThePage();
 }
 function completeTask(index){
     let task =tasks[index]
