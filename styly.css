@@ -1,0 +1,97 @@
+.items{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    
+}
+#header{
+    width: 100%;
+    height: 70px;
+    text-align: center;
+    background-color: rgb(232, 165, 251);
+    color: rgb(255, 255, 255);
+    padding: 8px 16px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#header h1{
+    margin: 0;
+     justify-content: center;
+     margin:250px 250px ;
+}
+.tasks_table{
+    background-color: rgb(244, 239, 239);
+    width: 50%;
+    display: flex; 
+    flex-direction: column;
+    margin-top: 130px;
+
+}
+#btn_add{
+    float: right;
+    background-color: rgb(215, 69, 255);
+    padding: 6px 6px;
+    
+    font-size: 100%;
+    color: rgb(255, 255, 255);
+
+   
+}
+.circular{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    line-height: 0;
+  
+}
+#info{
+    width: 70%;
+}
+#asas{
+direction: rtl;
+}
+#d{
+    background-color: gray;
+    color: #ffffff;
+}
+#c{
+    background-color: rgb(255, 166, 181);
+     color: #ffffff;
+}
+#e{
+    background-color: pink;
+     color: #ffffff;
+}
+#action{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 20%;
+    
+}
+.task{
+    display: flex;
+    background-color: rgb(255, 255, 255);
+    padding: 4px;
+    border-bottom: solid black 1px;
+    transition: box-shadow 0.2s;
+
+
+}
+.task:hover{
+    box-shadow: 0px 3px 15px rgba(97,97,97,0.843);
+}
+body{
+    background-color: rgb(215, 69, 255);
+}
+#tasks{
+    padding: 20px;
+}
+.task.done{
+       background-color: rgb(250, 232, 255);
+}

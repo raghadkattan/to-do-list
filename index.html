@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <link rel="stylesheet" href="styly.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+    <div id="asas">
+        <div class="items">
+            <div class="tasks_table">
+             <div id="header">
+                <h1>My Tasks</h1>
+                <button class="circular" id="btn_add"><strong>+</strong></button>
+             </div>
+             <div id="tasks">
+                <div class="task">
+                    <!--task info-->
+                    <div id="info">
+                        <h1>قراءة كتاب</h1>
+                        <div>
+                            <span class="material-symbols-outlined">
+calendar_month
+</span>
+                            <span>10/10/2030</span>
+                        </div>
+                    </div>
+                    <!--//task info-->
+                    <!--task action-->
+                    <div id="action">
+                        <button class="circular" id="d">
+                    <span class="material-symbols-outlined">
+delete
+</span>
+                        </button>
+                        <button class="circular" id="c">
+                         <span class="material-symbols-outlined">
+cancel
+</span>
+                        </button>
+                        <button class="circular" id="e">
+                          <span class="material-symbols-outlined">
+edit
+</span>
+                        </button>
+
+                    </div>
+                    <!--//task action-->
+                </div>
+             </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+   
+let tasks =[
+    {
+        "title": "قراءة",
+        "date": "15/10/3333",
+        "isDone": false
+     
+    },
+    {
+        "title": "انهاء",
+        "date": "12/2/2002",
+        "isDone": false
+    },
+    {
+        "title": "انهاء11",
+        "date":"5/5/2005",
+        "isDone": false
+    },
+    {
+        "title": "حلل",
+        "date":"12/88/9999",
+        "isDone":true
+    }
+    
+]
+
+function getTasksFromStorage(){
+    let retrievedTasks=JSON.parse(localStorage.getItem("tasks"))
+    if(retrievedTasks==null){
+        tasks=[]
+    }else{
+        tasks=retrievedTasks
+    }
+}
+getTasksFromStorage()
+function fillTasksOnThePage(){
+
+ document.getElementById("tasks").innerHTML=""
+ let index=0
+for(task1 of tasks){
+
+let content=
+             ` 
+                <div class="task ${task1.isDone ? 'done' : ''} ">
+                    <!--task info-->
+                    <div id="info">
+                        <h1>${task1.title} </h1>
+                        <div>
+                            <span class="material-symbols-outlined">
+                             calendar_month
+                            </span>
+                            <span>${task1.date}</span>
+                        </div>
+                    </div>
+                    <!--//task info-->
+                    <!--task action-->
+                    <div id="action">
+                        <button class="circular" id="d">
+                    <span onclick="deleteTask(${index})" class="material-symbols-outlined">
+                     delete
+                    </span>
+                        </button>
+                        ${task1.isDone ? `     <button onclick="completeTask(${index})" class="circular" id="c">
+                  <span class="material-symbols-outlined">
+                     radio_button_checked
+                      </span>
+                        </button>`: `
+                        <button onclick="completeTask(${index})" class="circular" id="c">
+                    <span class="material-symbols-outlined">
+                    radio_button_unchecked
+                   </span>
+                        </button>`}
+                        <button onclick="editTask(${index})" class="circular" id="e">
+                          <span class="material-symbols-outlined">
+                           edit
+                         </span>
+                        </button>
+
+                    </div>
+                    <!--//task action-->
+              `
+document.getElementById("tasks").innerHTML+= content
+index++
+}}
+fillTasksOnThePage()
+
+document.getElementById("btn_add").addEventListener("click",function(){
+   let now= new Date()
+   let date=now.getDate()+"/" +(now.getMonth()+1)+"/" +now.getFullYear() +" | " + now.getHours() + ":" + now.getMinutes()
+   let taskName= prompt("Add task")
+   let taskObj={
+    "title": taskName,
+    "date": date,
+    "isDone" :false
+   }
+   tasks.push(taskObj)
+  storageTasks()
+   fillTasksOnThePage()
+})
+function deleteTask(index)
+{
+    let task =tasks[index]
+    let x= confirm("the task "+task.title+ " will be deleted!!")
+    if(x){
+    tasks.splice(index,1)
+    storageTasks()
+    fillTasksOnThePage()}
+}
+function editTask(index){
+     let task=tasks[index]
+    let newTaskTitle= prompt("Enter the new title",task.title)
+    task.title=newTaskTitle
+    storageTasks()
+     fillTasksOnThePage()
+}
+function completeTask(index){
+    let task =tasks[index]
+    if(task.isDone){
+        task.isDone=false
+    }else{
+    task.isDone=true}
+    storageTasks()
+ fillTasksOnThePage()
+} 
+function storageTasks(){ let tasksString=JSON.stringify(tasks)
+   localStorage.setItem("tasks",tasksString)}
+</script>
+</html>
