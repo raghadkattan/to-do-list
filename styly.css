@@ -35,7 +35,7 @@ body {
 #header {
     width: 100%;
     min-height: 70px;
-    background-color: rgb(232, 165, 245);
+    background-color: rgb(198, 151, 197);
     color: rgb(255, 255, 255);
     padding: 12px 18px;
     display: flex;
@@ -52,7 +52,7 @@ body {
 }
 
 #btn_add {
-    background-color: rgb(227, 127, 245);
+     background-color: rgb(194, 106, 193);
     color: rgb(255, 255, 255);
     display: inline-flex;
     align-items: center;
